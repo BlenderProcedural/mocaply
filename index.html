@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mocaply: Motion Capture from a Single Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Film a person with any camera. Mocaply turns the video into animation in Blender: body, fingers and the expression of the face, on your own character. Offline, for Windows and Macs with an Apple chip.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mocaply: Motion Capture from a Single Video">
+<meta property="og:description" content="Turn a video into body, finger and face animation in Blender, on your own computer. For Windows and Macs with an Apple chip.">
+<meta property="og:image" content="https://blenderprocedural.github.io/mocaply/images/share.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=1">
+<script>
+/* The page is laid out 832 pixels wide, as wide as the description on Superhive, and grows or shrinks with its frame. */
+(function () {
+  var h = document.documentElement, c = h.classList;
+  var framed = window.self !== window.top || /[?&]embed=1/.test(location.search);
+  function fit() {
+    var w = window.innerWidth, narrow = !framed && w < 700;
+    c.toggle('narrow', narrow); c.toggle('wide', !framed && w > 1100);
+    var z = narrow ? 1 : framed ? w / 832 : Math.min((w - 16) / 832, 1.4);
+    h.style.zoom = z; h.style.setProperty('--vw', h.clientWidth / z + 'px'); h.style.setProperty('--vh', window.innerHeight / z + 'px');
+  }
+  c.add('js'); c.toggle('framed', framed); c.toggle('still', window.self !== window.top);
+  fit(); addEventListener('resize', fit);
+})();
+</script>
+</head>
+<body>
+
+<a id="get" data-shop href="#" hidden>Get it on Superhive</a>
+
+<!-- The cover. The line runs through the dancer, and on down through the first words -->
+<section class="split led" id="top">
+  <div class="stage" data-stage="cover" data-wide="l_break" data-swing=".17">
+    <img alt="A breakdancer under a bridge. Left of the line a robot makes the same movement" hidden>
+    <canvas></canvas>
+    <div class="shade"></div>
+    <div class="line"><i class="grip" role="slider" tabindex="0" aria-label="Line between the character and the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></i><span class="tag a">Your character</span><span class="tag b">Your video</span></div>
+    <h1>Mocaply</h1>
+    <p class="under"><span>Motion capture from a single video, inside Blender</span><span>For Windows and Mac</span></p>
+  </div>
+
+  <div class="w pad t">
+    <h2 class="xl">Film a person.<br>Your character<br>does the same.</h2>
+    <div class="cols big">
+      <p>Mocaply turns an ordinary video into animation in Blender: body, fingers and the expression of the face, on your own character.</p>
+      <p>Everything runs on your own computer, with Windows or on a Mac with an Apple chip. There is no account, no upload and no credits to buy. Your videos stay yours.</p>
+    </div>
+    <ul class="no"><li>No suit.</li><li>No markers.</li><li>No second camera.</li><li>No cloud.</li></ul>
+    <dl class="facts">
+      <div><dt>Blender</dt><dd>5.2 and 5.3</dd></div>
+      <div><dt>Windows</dt><dd>11, version 22H2 or newer</dd></div>
+      <div><dt>Mac</dt><dd>Apple chip, macOS 14 or newer</dd></div>
+      <div><dt>Download</dt><dd>One ZIP for each, about 930&nbsp;MB, works offline</dd></div>
+      <div><dt>License</dt><dd>GPL-3.0-or-later</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <div class="m" data-film="film" data-title="Mocaply 2.0, the film"></div>
+  <p class="note">The motion in this film comes from Mocaply, straight from the videos. No keyframe was set by hand. Taking the person out of the video, the framing, the football, the swing of Rain’s hair and scarf and of the robot Wanderer’s cloth, the places and the light were made for the film. Wanderer came without bones and was rigged for it.</p>
+</section>
+
+<!-- The viewer -->
+<section class="split led" id="drag">
+  <div class="w t" style="padding-top:76px;padding-bottom:30px"><h2>Drag the line.</h2></div>
+  <div class="stage" data-stage="l_floor" data-swing=".2">
+    <img alt="One moment of a video in two halves: the character at the left, the person at the right" hidden>
+    <canvas></canvas>
+    <div class="line"><i class="grip" role="slider" tabindex="0" aria-label="Line between the character and the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></i><span class="tag a">Character</span><span class="tag b">Video</span></div>
+  </div>
+  <div class="w t" style="padding-bottom:78px">
+    <div class="tabs" role="tablist" aria-label="Videos">
+      <button role="tab" data-to="l_floor" aria-selected="true">Floor work</button>
+      <button role="tab" data-to="l_hiphop" aria-selected="false">Hip hop</button>
+      <button role="tab" data-to="l_room" aria-selected="false">Living room</button>
+      <button role="tab" data-to="l_football" aria-selected="false">Football</button>
+      <button role="tab" data-to="l_break" aria-selected="false">Breakdance</button>
+    </div>
+    <div class="cols" style="margin-top:34px">
+      <p>One moment, two halves: the person in the video, and the character with the motion that Mocaply took from it.</p>
+      <p>The motion is as it came out of the capture, no keyframe was set by hand. The two halves were put together for this page, and Rain’s hair and scarf were simulated.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Three steps -->
+<section class="split steps" style="--x:540px;--from:300px">
+  <div class="w t" style="padding-top:84px;padding-bottom:46px"><h2>Three steps,<br>all in the sidebar.</h2></div>
+  <div class="step">
+    <div class="m"><video data-loop="s_capture" aria-label="The skeleton appears on the video while Mocaply works, shown faster than it is"></video></div>
+    <div class="t"><b>1</b><h3>Choose a video, press Capture.</h3><p>You watch the skeleton appear on the video, and can go on working in Blender meanwhile.</p></div>
+  </div>
+  <div class="step">
+    <div class="m"><video data-loop="s_compare" aria-label="The figure lies over the person in the video"></video></div>
+    <div class="t"><b>2</b><h3>Look at it beside the video.</h3><p>Through the camera that filmed it. Mocaply leads you to the places it is not sure about.</p></div>
+  </div>
+  <div class="step">
+    <div class="m"><video data-loop="s_apply" aria-label="A character walks beside the captured figure"></video></div>
+    <div class="t"><b>3</b><h3>Press Apply to Character.</h3><p>Your own character moves. Export it as FBX, glTF or BVH if you need it in a game engine.</p></div>
+  </div>
+</section>
+
+<!-- Faces -->
+<section class="split" id="face" style="--x:277px;--from:540px">
+  <div class="w pad t" style="padding-bottom:44px">
+    <h2 class="xl">Faces, too.</h2>
+    <p class="big faces">Smiles, brows, blinks, the gaze, speech and the movement of the head, from the same clip or from a close-up of its own.</p>
+  </div>
+  <div class="m" style="--r:1248/780"><video data-loop="f_scream" aria-label="Two characters and a person scream in the same way"></video><span class="cap">Einar</span><span class="cap two">Snow</span><span class="cap three">The video</span></div>
+</section>
+<section class="split" style="--x:416px;--from:277px">
+  <div class="m" style="--r:2/1"><video data-loop="f_surprise" aria-label="A character and a person are surprised in the same way"></video></div>
+  <div class="m" style="--r:2/1"><video data-loop="f_acting" aria-label="A character and an actress show the same expressions"></video></div>
+  <div class="w pad t">
+    <h2>No face shapes?<br>One click.</h2>
+    <div class="cols">
+      <p><strong>Make Face Shapes</strong> looks at the head of your character, finds the face on it and adds all 52 ARKit shapes, in about 5 to 10 seconds. Your mesh stays as it is, and you can edit the shapes by hand afterwards.</p>
+      <p>It is made for heads that look like those of a person. They may have the large eyes of an animated film. Robots, animals, helmets and simple cartoon heads are refused.</p>
+    </div>
+  </div>
+  <div class="m" style="--r:1248/702"><video data-loop="f_second" aria-label="An archer in the 3D View smiles as the woman in the video does"></video><span class="cap">Erika, with shapes that Mocaply made</span></div>
+  <div class="w pad t">
+    <div class="cols">
+      <h3>The body from a wide shot, the face from a close one.</h3>
+      <p>Capture the face alone from a second video and apply it to a character that already moves. Its body keeps the motion that it has, and only head and face are written.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Hands -->
+<section class="split" id="hands" style="--x:416px">
+  <div class="m" style="--r:1248/702"><video data-loop="h_fingers" aria-label="A character and a person move their fingers in the same way"></video></div>
+  <div class="w pad t">
+    <h2 class="xl">Every finger.</h2>
+    <div class="cols">
+      <p>The fingers are read by a model that was made for hands only. In your 4K videos, hands and faces are read from the full picture.</p>
+      <p>Hands on the hips lie on the hips, also on a character twice as broad as you. A hand that rests lies there with palm and fingers, and arms do not go through the body.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Feet, with the strip of the real take -->
+<section class="feet" id="feet">
+  <div class="split" style="--x:208px;--from:416px"><div class="w t" style="padding-top:64px;padding-bottom:60px">
+    <h2 class="xl">Feet that stand.</h2>
+    <div class="cols">
+      <p>Feet stand where they stand, and roll from heel to toe. A strip in the 3D View shows when each of them does, blue for the left foot and orange for the right one.</p>
+      <p>Drag a bar if you want it otherwise, and hips and legs follow. Hands on the floor get their lines, too.</p>
+    </div>
+  </div></div>
+  <div class="m" style="--r:1248/660"><video data-loop="walk" id="walk" aria-label="The captured figure and a character walk side by side"></video></div>
+  <div class="strip" id="strip" role="slider" tabindex="0" aria-label="Go through the take" aria-valuemin="1" aria-valuemax="301" aria-valuenow="1">
+    <div class="row p"><span>Pose</span><div></div></div>
+    <div class="row l"><span>Left Foot</span><div></div></div>
+    <div class="row r"><span>Right Foot</span><div></div></div>
+    <div class="now"></div>
+  </div>
+  <p class="note" style="color:#c9c9c9;padding-bottom:26px">The steps of this walk as Mocaply found them. Move over the strip to go through the take.</p>
+</section>
+
+<!-- The camera -->
+<section class="on-loop" id="camera">
+  <div class="m" style="--r:1248/750"><video data-loop="ui_along" aria-label="The captured figure walks through the 3D View, and the camera that filmed it goes ahead"></video></div>
+  <div class="w over">
+    <h2>The camera may&nbsp;walk along.</h2>
+    <p>Mocaply finds out how the camera walked, turned and zoomed, so a person who is followed really travels. The camera in your scene moves the same way.</p>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="split" id="why" style="--x:416px;--from:208px">
+  <div class="w pad t">
+    <p class="sixty">60 hours</p>
+    <p>of motion capture have taught Mocaply how people move,<br>and which mistakes a pose model makes.</p>
+    <div class="cols">
+      <div><h3>A pose model alone</h3><p>looks at one picture after the other. That is why such captures tremble, slide and float.</p></div>
+      <div><h3>Mocaply</h3><p>looks at the whole movement. A network of its own calms what trembles, keeps hits sharp, and puts right what a single picture got wrong. Then floor, steps and travel are worked out together.</p></div>
+    </div>
+    <div class="gain">
+      <div><b>Less than half</b><p>of the slipping is left where feet stand.</p></div>
+      <div><b>Almost twice</b><p>as accurate is the distance from the camera.</p></div>
+      <div><b>A sixth to two fifths</b><p>closer to the truth are arms, legs and back.</p></div>
+    </div>
+    <p class="fine">Measured against motion capture, on people that the network had never seen, and compared with version 1.3, which did not have it.</p>
+  </div>
+</section>
+
+<!-- More videos -->
+<section class="split" id="more" style="--x:416px">
+  <div class="wall">
+    <div class="m f" style="--r:1248/702"><video data-loop="m_karate" aria-label="A character and a man do the same kicks"></video><span class="cap">Martial arts</span></div>
+    <div class="m" style="--r:1"><video data-loop="m_rap" aria-label="A character and a person dance"></video><span class="cap">Urban dance</span></div>
+    <div class="m" style="--r:1"><video data-loop="m_jumps" aria-label="A character and a person train"></video><span class="cap">Training</span></div>
+    <div class="m" style="--r:1"><video data-loop="m_office" aria-label="A character and a man dance in an office"></video><span class="cap">Office dance</span></div>
+    <div class="m" style="--r:1"><video data-loop="m_stage" aria-label="A character and a dancer make the same movement"></video><span class="cap">Contemporary</span></div>
+  </div>
+  <div class="w pad t">
+    <h2>From the office to the stage.</h2>
+    <div class="cols">
+      <p>Dance, sports, fights or just a walk. Whoever walks upright in the video does so in Blender, and whoever does push-ups does them on the floor.</p>
+      <p>The videos on this page are ordinary ones, filmed by others with a single camera. The character stands at the left, the person at the right, at the same moment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- The window -->
+<section class="split window" id="window" style="--x:202px;--from:416px">
+  <div class="w t" style="padding-top:64px;padding-bottom:44px"><h2>Four panels,<br>from top to bottom.</h2></div>
+  <div class="m" id="screen"><video muted playsinline></video><video muted playsinline></video></div>
+  <div class="w t" style="padding-bottom:84px">
+    <p class="says" id="says" aria-live="polite"></p>
+    <div class="panels" id="panels">
+      <div><h3>1. Video</h3>
+        <button data-ui="ui_choose" data-says="Set the start and the end. Test 2 Seconds shows quickly whether a clip works.">Choose a video</button>
+        <button data-ui="ui_live" data-says="Skeleton, fingers and face appear on the video, and you go on working. Shown faster than it is.">Watch the capture</button>
+      </div>
+      <div><h3>2. Cleanup</h3>
+        <button data-ui="ui_compare" data-says="The figure lies over your video, seen through the camera that filmed it. So you see at once what fits.">Compare with Video</button>
+        <button data-ui="ui_check" data-says="The arrows go from one doubtful place to the next. Fill In takes the pose from the frames around it, Looks Right keeps it.">Check</button>
+        <button data-ui="ui_strip" data-says="When does each foot stand? Drag the end of a bar, move it, or click on it to let the foot go.">Contact Strip</button>
+        <button data-ui="ui_style" data-says="Natural, Smooth, Action or Raw: the quick way to a good result.">Style</button>
+        <button data-ui="ui_fine" data-says="Every setting on its own. Each acts at once, and nothing has to be captured again.">Fine-Tune</button>
+        <button data-ui="ui_trim" data-says="Cut the take, find the best loop, keep it in place, mirror it, or let it start facing front.">Trim and Loop</button>
+      </div>
+      <div><h3>3. Character</h3>
+        <button data-ui="ui_target" data-says="Choose the armature of your character. Mocaply finds out by itself which kind of rig it is.">Target</button>
+        <button data-ui="ui_shapes" data-says="A face without shape keys gets all 52 ARKit shapes, with one click.">Make Face Shapes</button>
+        <button data-ui="ui_apply" data-says="Your character gets a new action. Its older ones stay as they are.">Apply to Character</button>
+        <button data-ui="ui_layer" data-says="Your own keys on top of the motion. They stay when you apply the take again.">Add Correction Layer</button>
+        <button data-ui="ui_second" data-says="The face from a second video, for a character that already moves.">A second video</button>
+      </div>
+      <div><h3>4. Export</h3>
+        <button data-ui="ui_export" data-says="FBX for Unreal and Unity, glTF for Godot and web pages, BVH for programs for motion capture.">FBX, glTF, BVH</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rigs and shapes -->
+<section class="split" id="rigs" style="--x:416px;--from:202px">
+  <div class="w pad t">
+    <div class="both">
+      <div><h2>Your rig</h2><ul><li>Mixamo</li><li>Rigify</li><li>Auto-Rig Pro</li><li>CloudRig</li><li>3ds Max Biped</li><li>VRM</li><li>Unreal mannequin</li></ul><p>Other rigs are matched by the names of their bones, and you can save a mapping of your own.</p></div>
+      <div><h2>Your shape keys</h2><ul><li>ARKit</li><li>Character Creator</li><li>Mixamo Fuse</li><li>Daz</li><li>FACS</li><li>Unified Expressions</li><li>VRM, VRoid, MMD</li><li>Ready Player Me</li><li>VRChat</li></ul><p>Bones for the jaw and the eyes move, too, when no shape key does their work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Tutorial -->
+<section class="film" id="tutorial">
+  <div class="m" data-film="tutorial" data-title="Mocaply 2.0, your first capture, step by step"></div>
+  <div class="w" style="padding-top:44px;padding-bottom:72px">
+    <h2 class="s">The whole way,<br>step by step.</h2>
+    <div class="chapters" id="chapters"><button type="button" data-at="0"><time>0:00</time><span>What it does</span></button><button type="button" data-at="14"><time>0:14</time><span>Installing it</span></button><button type="button" data-at="31"><time>0:31</time><span>Where to find it</span></button><button type="button" data-at="42"><time>0:42</time><span>How to film</span></button><button type="button" data-at="59"><time>0:59</time><span>Step 1: choose the video</span></button><button type="button" data-at="83"><time>1:23</time><span>A test, and the capture</span></button><button type="button" data-at="109"><time>1:49</time><span>Compare it with your video</span></button><button type="button" data-at="121"><time>2:01</time><span>Step 2: cleanup</span></button><button type="button" data-at="160"><time>2:40</time><span>The style of the motion</span></button><button type="button" data-at="190"><time>3:10</time><span>Step 3: your character</span></button><button type="button" data-at="208"><time>3:28</time><span>A character without face shapes</span></button><button type="button" data-at="241"><time>4:01</time><span>Your own changes on top</span></button><button type="button" data-at="252"><time>4:12</time><span>Trick: the face from a second video</span></button><button type="button" data-at="269"><time>4:29</time><span>Step 4: export</span></button><button type="button" data-at="285"><time>4:45</time><span>Tips: quick movement and moving cameras</span></button><button type="button" data-at="316"><time>5:16</time><span>What it cannot do</span></button></div>
+    <p style="margin-top:30px"><a href="docs.html">Read the user guide</a>. It is also part of the add-on: click on the question mark beside “1. Video”.</p>
+  </div>
+</section>
+
+<!-- Time and computer -->
+<section class="split" id="need" style="--x:416px">
+  <div class="w t" style="padding-top:84px">
+    <div class="both">
+      <div><h2>Windows</h2><ul class="plain">
+        <li>Windows 11, version 22H2 or newer, 64-bit</li>
+        <li>For the large pose model a graphics card with DirectX 12 and 6 GB of memory</li>
+        <li>Tested on a card of NVIDIA. Cards of AMD and Intel should work, too, they are not tested yet</li>
+        <li>It should work on Windows 10, too, that is not tested yet. The processor does the work there, with the small pose model</li>
+      </ul></div>
+      <div><h2>and Mac.</h2><ul class="plain">
+        <li>An Apple chip, M1 or newer</li>
+        <li>macOS 14 or newer</li>
+        <li>16 GB of memory for the large pose model</li>
+        <li>Tested on a MacBook Pro with an M6</li>
+        <li>Macs with an Intel processor do not work</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="w t" style="padding-top:44px;padding-bottom:84px">
+    <div class="cols">
+      <p>Blender 5.2 or 5.3, and 2 GB of disk space. There is one ZIP for Windows and one for Macs, about 930&nbsp;MB each, because everything is in it. Not for Linux.</p>
+      <p>With a smaller or slower GPU, or none, a small and less exact pose model does the work. Fingers and faces are the same on every computer. <strong>Check Engine</strong> in the preferences tells which model yours can run.</p>
+    </div>
+  </div>
+</section>
+<section class="time">
+  <div class="w pad">
+    <h2>Ten seconds of video, about a minute.</h2>
+    <div class="bars" id="bars">
+      <div class="bar"><span>The face alone</span><div><i style="--s:30"></i><em>about half a minute</em></div></div>
+      <div class="bar"><span>Quality Normal</span><div><i style="--s:60"></i><em>about a minute</em></div></div>
+      <div class="bar"><span>Quality Best</span><div><i style="--s:120"></i><em>up to two minutes</em></div></div>
+    </div>
+    <p style="margin-top:22px;color:#a9aab0">10 seconds of full HD video at 30 frames per second, on an RTX 5080. Slower graphics cards take longer. You can go on working in Blender meanwhile.</p>
+  </div>
+</section>
+
+<!-- Limits -->
+<section class="split" id="limits" style="--x:416px">
+  <div class="w pad t">
+    <h2>Read this<br>before you buy.</h2>
+    <dl class="pairs">
+      <div><dt>One person at a time, seen from head to toe.</dt><dd>For the face alone, head and shoulders. Choose whom to follow, and capture the next one from the same video afterwards.</dd></div>
+      <div><dt>What is hidden, blurred or very small is a guess.</dt><dd>The face should be at least 80 pixels tall in the video, and hands at least 40. Film in 4K when the person stands far away.</dd></div>
+      <div><dt>One camera cannot see depth well.</dt><dd>Travel across the picture is more exact than travel towards the camera.</dd></div>
+      <div><dt>A camera that moves needs something to hold on to.</dt><dd>With nothing but an empty wall, water or a crowd behind the person, the travel comes from the steps.</dd></div>
+      <div><dt>Pressed lips, raised cheeks and a wrinkled nose come out weaker than they are.</dt><dd>Fine lip sync still needs a pass by hand.</dd></div>
+      <div><dt>Hair, skirts and tails are not captured.</dt><dd>They follow the body stiffly until you animate them or give them physics. On this page the hair and the scarf of Rain were simulated.</dd></div>
+      <div><dt>Robots, animals, helmets and simple cartoon heads get no face shapes.</dt><dd>Shape keys that such a character has already are used, if their names are known.</dd></div>
+      <div><dt>It brings no characters along.</dt><dd>The ones on this page are free characters of Blender Studio, Mixamo, Microsoft Rocketbox and Quaternius. They are not part of the download, and neither are the places.</dd></div>
+      <div><dt>It is a strong start, not the work of a studio.</dt><dd>Mocaply shows you the places it is least certain about, and you can correct steps by dragging them.</dd></div>
+    </dl>
+    <p style="margin-top:30px">Use videos that you may use, and ask the person in them for their consent.</p>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="split" id="questions" style="--x:304px;--from:416px">
+  <div class="w pad t">
+    <h2>Questions</h2>
+    <dl class="pairs qa">
+      <div><dt>Does it need the internet?</dt><dd>No. Everything is in the download, and nothing is sent anywhere. That is why the file is about 930&nbsp;MB.</dd></div>
+      <div><dt>Which file do I download?</dt><dd>The one with <strong>windows_x64</strong> in its name for Windows, the one with <strong>macos_arm64</strong> for a Mac. Blender refuses the wrong one. On a Mac, Safari unpacks the ZIP by itself. If you find a folder instead, right-click it, choose Compress, and install the ZIP that this makes.</dd></div>
+      <div><dt>Does it work on a Mac?</dt><dd>Yes, on Macs with an Apple chip, M1 or newer, with macOS 14 or newer. It was tested on a MacBook Pro with an M6. If yours makes trouble, press Copy Report in the preferences of the add-on and send the text.</dd></div>
+      <div><dt>Does it work with AMD or Intel cards?</dt><dd>It uses DirectX and nothing that only NVIDIA has, so it should. It was tested on a card of NVIDIA. If yours makes trouble, use “Processor only” in the preferences until it is solved.</dd></div>
+      <div><dt>May I use the animation in a game or film that I sell?</dt><dd>Yes. Mocaply claims no rights to it. Please read the terms of use below. You also need the right to use the video.</dd></div>
+      <div><dt>Does the camera have to stand still?</dt><dd>No. Mocaply finds out from the background how it moved, turned and zoomed. A steady camera is still the most exact.</dd></div>
+      <div><dt>Do my older actions stay?</dt><dd>Yes. Your character gets a new action each time. What you key in a correction layer stays when you apply the take again.</dd></div>
+      <div><dt>How do I get updates?</dt><dd>Download the new ZIP from the shop and install it like the first one. Your finished captures and takes stay.</dd></div>
+      <div><dt>What is new in 2.0?</dt><dd>A network of its own that calms and corrects the motion, feet that stand, cameras that move, the contact strip, places to check, trim, loop and mirror, a layer for your own keys, glTF, and the version for Macs. <a href="docs.html#new">All of it</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Terms of use: the license of the pose models asks for this part -->
+<section class="split terms" id="terms" style="--x:304px">
+  <div class="w t" style="padding-bottom:84px">
+    <div class="cols">
+      <h3>Terms of use</h3>
+      <p>The add-on is free software under the GPL-3.0-or-later. The program in it that reads the videos is under the MIT License, except for the one file that works like Meta’s code. That file and the pose models are under Meta’s SAM License, a copy of which is included. They may be used commercially. They may not be used for activities that are subject to the International Traffic in Arms Regulations (ITAR) or for ends that trade controls prohibit, among them military or warfare purposes, nuclear industries or applications, espionage, and the development or use of guns or illegal weapons, and not by anybody who is the target of such controls. Mocaply claims no rights to the animation that you make with it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="m" style="--r:1248/702"><video data-loop="m_zombie" aria-label="An animated man plays the zombie beside the actor of the video"></video><div class="words"><h2>Your video.<br>Your character.</h2></div></div>
+</section>
+<footer class="credits">
+  <div class="w">
+    <p><a href="docs.html">User guide</a> &nbsp; <button type="button" id="calm">Pause all loops</button></p>
+    <p>Clips of people: Mixkit. Rain Rig (CC) Blender Foundation | studio.blender.org. Snow Rig (CC) Blender Foundation | studio.blender.org. Einar Rig (CC-BY) Blender Foundation | studio.blender.org. In the showreel: Wanderer by Daniel Bystedt, from the demo files of Blender (CC BY-SA), rigged, moved and lit for the film. That scene is shared under CC BY-SA too. Further characters: Mixamo, Microsoft Rocketbox, Quaternius. Places: Poly Haven. The characters and places are not part of the download.</p>
+    <p>Mocaply <span data-release="version">2.0.0</span>, <span data-release="date">December 2026</span>. © Blender Procedural. Blender is a trademark of the Blender Foundation, which has nothing to do with this add-on. The other names on this page belong to their owners.</p>
+  </div>
+</footer>
+
+<script src="release.js?v=1"></script>
+<script src="assets/media.js?v=1"></script>
+<script src="assets/line.js?v=1"></script>
+<script src="assets/page.js?v=1"></script>
+<script src="assets/embed.js?v=1"></script>
+</body>
+</html>
