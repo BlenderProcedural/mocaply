@@ -266,3 +266,8 @@ h2 + .cols, h2 + p { margin-top: 32px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .js .split:not(.led):not(.in) { --cut: calc(50% - 416px + var(--x, 416px)); } }
+
+/* What leads to other pages is only there when the page stands on its own, not in the frame of the shop */
+.inframe{display:none}
+.framed .inframe{display:inline}
+.framed .alone{display:none}

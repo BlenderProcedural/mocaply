@@ -5,7 +5,7 @@
 window.RELEASE = {
   version: '2.0.0',
   date: 'December 2026',
-  film: '',
-  tutorial: '',
+  film: 'ntzIT_mdEI4',
+  tutorial: '5zEaV68jMhM',
   shop: 'https://superhivemarket.com/products/mocaply'
 };
