@@ -32,7 +32,7 @@
     show: function (name) {
       var s = this, m = media[name];
       s.el.classList.toggle('waiting', !m); s.name = name; s.m = m;
-      if (s.film) s.film.pause();
+      if (s.film) s.film.pause(); s.stuck = false;
       if (!m) { s.film = null; s.el.classList.remove('on'); s.img.hidden = true; return; }
       s.img.src = 'media/' + name + '.webp'; s.img.hidden = false;
       if (!s.films[name]) {
@@ -44,7 +44,16 @@
       s.canvas.width = w; s.canvas.height = h;
       s.x = m.at; s.place(); if (s.seen) { s.film.currentTime = 0; s.play(); }
     },
-    play: function () { if (this.film && !calm.on) { var p = this.film.play(); if (p) p.catch(function () {}); } },
+    play: function () {
+      var s = this, v = s.film; if (!v || calm.on) return;
+      var p = v.play(); if (p) p.then(function () { if (v === s.film) s.stuck = false; }, function (e) { if (v === s.film && e.name === 'NotAllowedError') s.instead(); });
+    },
+    /* a phone that saves power starts no video by itself, but it does show moving pictures. The first touch brings the video, and with it the line */
+    instead: function () {
+      if (this.stuck) return;
+      this.stuck = true; this.drawn = null; this.el.classList.remove('on'); this.x = this.m.at; this.place();
+      if (this.m.moving) this.img.src = 'media/' + this.name + '_moving.webp';
+    },
     pull: function (x, live) { this.hold = Math.min(Math.max(x, 0), 1); this.until = live ? Infinity : this.until; },
     /* where the line goes by itself: to the middle of the body, and now and then far to one side, to show one of the two alone */
     own: function (t, now) {
@@ -60,7 +69,7 @@
     draw: function (now) {
       var s = this, v = s.film; if (!s.seen) return;
       requestAnimationFrame(s.draw);
-      if (!v || v.readyState < 2) return;
+      if (!v || v.readyState < 2 || s.stuck) return;
       var dt = Math.min(now - (s.last || now), 100); s.last = now;
       if (s.hold !== null && now > s.until) s.hold = null;
       var own = calm.on && s.hold === null ? s.x : s.own(v.currentTime, now), to = s.hold === null ? own : s.hold;

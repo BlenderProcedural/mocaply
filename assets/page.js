@@ -2,7 +2,15 @@
 (function () {
   'use strict';
   var media = window.MEDIA || {}, rel = window.RELEASE || {}, calm = window.CALM, all = function (q, el) { return [].slice.call((el || document).querySelectorAll(q)); };
-  var go = function (v) { if (!calm.on) { var p = v.play(); if (p) p.catch(function () {}); } };
+  var refused = false, go = function (v) { if (!calm.on) { var p = v.play(); if (p) p.catch(function (e) { if (e.name === 'NotAllowedError') refused = true; }); } };
+  /* a phone that saves power starts no video by itself, but after a touch it may */
+  ['touchend', 'click'].forEach(function (kind) {
+    addEventListener(kind, function () {
+      if (calm.on) return;
+      (window.STAGES || []).forEach(function (s) { if (s.stuck && s.seen) s.play(); });
+      if (refused) { refused = false; all('video[data-loop], #screen video').forEach(function (v) { if (v.near && v.paused) go(v); }); }
+    }, { passive: true });
+  });
 
   /* ---- what release.js says ---- */
   all('[data-release]').forEach(function (e) { if (rel[e.dataset.release]) e.textContent = rel[e.dataset.release]; });
