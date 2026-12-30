@@ -11,7 +11,7 @@
     s.el = el; s.canvas = el.querySelector('canvas'); s.c = s.canvas.getContext('2d', { alpha: false });
     s.img = el.querySelector('img'); s.grip = el.querySelector('.grip'); s.led = el.closest('.split');
     s.swing = +el.dataset.swing || 0; s.x = .5; s.hold = null; s.until = 0; s.last = 0; s.seen = false; s.films = {};
-    s.show(root.classList.contains('wide') && media[el.dataset.wide] ? el.dataset.wide : el.dataset.stage);
+    s.show(root.classList.contains('wide') && media[el.dataset.wide] ? el.dataset.wide : innerWidth * (window.devicePixelRatio || 1) > 800 && media[el.dataset.fine] ? el.dataset.fine : el.dataset.stage);
 
     el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || s.down) s.pull(e.offsetX / el.offsetWidth, true); });
     el.addEventListener('pointerdown', function (e) { s.down = true; s.pull(e.offsetX / el.offsetWidth, true); });
@@ -38,9 +38,11 @@
       if (!s.films[name]) {
         var v = s.films[name] = document.createElement('video');
         v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.src = 'media/' + name + '.mp4';
+        /* a device that cannot play the large one gets the small one */
+        if (name === s.el.dataset.fine || name === s.el.dataset.wide) v.addEventListener('error', function () { if (s.name === name) s.show(s.el.dataset.stage); });
       }
       s.film = s.films[name]; s.el.classList.remove('on');
-      var w = Math.min(m.w, 1280), h = m.h / 2 * w / m.w;
+      var w = Math.min(m.w, 2560), h = m.h / 2 * w / m.w;
       s.canvas.width = w; s.canvas.height = h;
       s.x = m.at; s.place(); if (s.seen) { s.film.currentTime = 0; s.play(); }
     },
@@ -52,7 +54,8 @@
     instead: function () {
       if (this.stuck) return;
       this.stuck = true; this.drawn = null; this.el.classList.remove('on'); this.x = this.m.at; this.place();
-      if (this.m.moving) this.img.src = 'media/' + this.name + '_moving.webp';
+      var n = this.el.dataset.fine === this.name ? this.el.dataset.stage : this.name;
+      if (media[n].moving) this.img.src = 'media/' + n + '_moving.webp';
     },
     pull: function (x, live) { this.hold = Math.min(Math.max(x, 0), 1); this.until = live ? Infinity : this.until; },
     /* where the line goes by itself: to the middle of the body, and now and then far to one side, to show one of the two alone */
