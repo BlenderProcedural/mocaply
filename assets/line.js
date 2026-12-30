@@ -11,7 +11,7 @@
     s.el = el; s.canvas = el.querySelector('canvas'); s.c = s.canvas.getContext('2d', { alpha: false });
     s.img = el.querySelector('img'); s.grip = el.querySelector('.grip'); s.led = el.closest('.split');
     s.swing = +el.dataset.swing || 0; s.x = .5; s.hold = null; s.until = 0; s.last = 0; s.seen = false; s.films = {};
-    s.show(root.classList.contains('wide') && media[el.dataset.wide] ? el.dataset.wide : innerWidth * (window.devicePixelRatio || 1) > 800 && media[el.dataset.fine] ? el.dataset.fine : el.dataset.stage);
+    s.show(root.classList.contains('wide') && media[el.dataset.wide] ? el.dataset.wide : innerWidth * (window.devicePixelRatio || 1) > 640 && media[el.dataset.fine] ? el.dataset.fine : el.dataset.stage);
 
     el.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || s.down) s.pull(e.offsetX / el.offsetWidth, true); });
     el.addEventListener('pointerdown', function (e) { s.down = true; s.pull(e.offsetX / el.offsetWidth, true); });
